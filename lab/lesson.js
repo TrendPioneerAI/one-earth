@@ -48,8 +48,16 @@ function drawPage(){
  if(activeLeaf===0)drawBeam();
  if(activeLeaf===1)drawFieldMap()
 }
+// Keep chapter links shareable without adding a history entry on every click.
+const served=location.protocol==='https:'||location.protocol==='http:';
+const tabs=['#gaussian','#galaxy','#rebuild'];
+function setChapterLink(hash){
+ if(!served||location.hash===hash||(location.hash&&!tabs.includes(location.hash)))return;
+ try{history.replaceState(history.state,'',location.pathname+location.search+hash)}catch{}
+}
 function chapter(n,top=true){
  activeLeaf=n;
+ setChapterLink(tabs[n]);
  choose('[data-chapter]',n,'chapter');
  study.querySelectorAll('.leaf').forEach((page,i)=>page.hidden=i!==n);
  if(top)pages.scrollTop=0;
@@ -80,6 +88,7 @@ function selectArms(count){
  sceneView()
 }
 study.addEventListener('close',()=>{
+ setChapterLink('');
  if(returnTo){const selected=returnTo;returnTo='';setScene(selected);stage.focus({preventScroll:true})}
  else if(resumeWhenClosed&&renderer&&!blocked)play(true);
  else fire();
@@ -145,4 +154,23 @@ el('copyRecipe').addEventListener('click',async()=>{
  el('copyState').textContent=ok?'可以粘贴到能读取项目文件的对话里。':'提示词已选中。用 Ctrl / ⌘ + C，手机可长按复制。'
 });
 
-if(location.protocol==="https:"||location.protocol==="http:")el("webTools").hidden=false;
+if(served){
+ el('webTools').hidden=false;
+ function followChapter(){
+   const n=tabs.indexOf(location.hash);
+   if(n<0){if(!location.hash&&study.open)study.close();return}
+   if(!body.classList.contains('ready'))return;
+   if(n===1)shotNo=2;
+   if(study.open)chapter(n);
+   else{openLesson(n);pages.scrollTop=0}
+ }
+ window.addEventListener('hashchange',followChapter);
+ if(body.classList.contains('ready'))followChapter();
+ else{
+   const ready=new MutationObserver(()=>{
+     if(!body.classList.contains('ready'))return;
+     ready.disconnect();followChapter()
+   });
+   ready.observe(body,{attributes:true,attributeFilter:['class']})
+ }
+}
