@@ -4,9 +4,9 @@
 
 **[打开互动作品与复现实验室 ↗](https://trendpioneerai.github.io/one-earth/)**　·　[查看绘制源码](earth/src)　·　[影像与技术来源](CREDITS.md)
 
-平时，我在飞机上拍地球。这次，我用代码把地球装进了一只眼睛。
+这颗地球是我从自己做的「地球 Online」里搬来的。那只眼睛，是我公众号「AI眼界」的 Logo。
 
-《一眼地球》是 Zenth 为「AI眼界」创作的交互作品。12 秒里，地表散成高斯点，旋成星系，再聚回一枚标志。拖动就能接管。想自己做一遍，打开顶部的「复现实验室」。
+我让这颗地球散成一堆高斯点，转成星系，再拼出这只眼睛。光看动画很难知道这些点是怎么画出来的，于是我又做了个实验室。
 
 [第一节 · 转动一粒高斯](https://trendpioneerai.github.io/one-earth/#gaussian)　／　[第二节 · 改变星系旋臂](https://trendpioneerai.github.io/one-earth/#galaxy)　／　[第三节 · 下载与复现](https://trendpioneerai.github.io/one-earth/#rebuild)
 
