@@ -1,0 +1,9 @@
+/earth/index.html
+/earth/arms-*.html
+/earth/custom.html
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
+node_modules/

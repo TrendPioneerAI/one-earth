@@ -1,0 +1,50 @@
+#quantity{display:none;font-weight:480;color:#e3e9f3;gap:9px;align-items:center;white-space:nowrap;letter-spacing:.05em;font-size:13px;font-variant-numeric:tabular-nums;pointer-events:none;height:30px}
+#quantity svg{width:19px;height:19px}
+[data-driver=auto][data-mode=grains] #quantity{display:inline-flex}
+@media(max-height:650px) and (min-aspect-ratio:11/10){#quantity{font-size:11px;gap:5px}}
+#play{width:auto;border-radius:99px;gap:7px;padding:0 11px 0 6px;font-size:13px;letter-spacing:.04em;font-weight:500}
+#play svg{width:29px;height:29px}
+#play .reelBase{stroke:#c6dfef4d;stroke-width:1.5}
+#progress{stroke:#edf6ff;stroke-dasharray:100 100;stroke-dashoffset:100;stroke-linecap:round;stroke-width:1.6;fill:none}
+body:not([data-driver=auto]) #play{color:#fff;background:#ffffff0c}
+body:not([data-driver=auto]) #progress{stroke:#a8dafa}
+body[data-driver=auto] #depth{pointer-events:none}
+.dock button{padding:0 18px}
+@media(max-width:1120px){.dock button{padding:0 14px;gap:7px}}
+@media(max-width:900px){.dock button{padding:0 11px;gap:5px;font-size:12px}}
+@media(max-width:795px) and (min-height:551px),(max-aspect-ratio:10/11){
+ #play{height:36px;padding:0 8px 0 5px;font-size:12px;gap:5px}
+ #play svg{height:26px;width:26px}
+ .dock{width:min(462px,calc(100% - 28px))}
+ .dock button{padding:0 4px;gap:5px;font-size:13px;flex:1.4}
+ .dock #earth,.dock #spiral{flex:1}
+ .dock button svg{width:16px;height:16px}
+ body[data-driver=auto][data-mode=grains] .hint{display:flex}
+}
+@media(max-width:505px), (max-height:650px) and (min-aspect-ratio:11/10){
+ #play{padding:0;width:36px;height:36px}
+ #playText{display:none}
+ #play svg{width:25px;height:25px}
+}
+@media(max-width:389px){
+ .dock button{font-size:12px;gap:4px;padding:0 3px}
+ #play{width:32px}
+}
+@media(max-width:353px){
+ .dock button{font-size:12px;letter-spacing:0}
+ .dock button svg{width:13px;height:13px}
+ .dock{gap:1px;width:calc(100% - 20px)}
+}
+@media(max-height:650px) and (min-aspect-ratio:11/10){
+ .dock button{padding:0 11px;gap:5px;font-size:12px;flex:none}
+}
+@media(max-width:795px) and (max-height:550px) and (min-aspect-ratio:11/10){
+ .dock button{font-size:11px;padding:0 8px;gap:4px}
+}
+@media(max-width:660px) and (max-height:550px) and (min-aspect-ratio:11/10){
+ .identity,.hint{display:none}
+ .dock button{padding:0 10px}
+}
+@media(max-height:515px) and (max-aspect-ratio:11/10){
+ body[data-driver=auto][data-mode=grains] .hint{display:none}
+}

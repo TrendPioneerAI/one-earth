@@ -1,0 +1,107 @@
+<dialog id="study" aria-labelledby="studyName">
+ <div class="studyLayout">
+  <div class="bookHead">
+   <div class="labBook"><svg viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="17" ry="6" transform="rotate(-28 18 18)"/><ellipse cx="18" cy="18" rx="17" ry="12" transform="rotate(-28 18 18)"/><circle cx="18" cy="18" r="2.9"/></svg><div><small>AI眼界　/　一眼地球</small><h2 id="studyName">复现实验室</h2></div></div>
+   <button id="backToPiece" title="关闭实验室，回到作品（Esc）"><span>回到作品</span><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="chapterNav" aria-label="实验步骤">
+   <button data-chapter="0" aria-pressed="true" aria-controls="labA"><span>01</span>一粒高斯</button>
+   <button data-chapter="1" aria-pressed="false" aria-controls="labB"><span>02</span>四幕拆解</button>
+   <button data-chapter="2" aria-pressed="false" aria-controls="labC"><span>03</span>动手复现</button>
+  </nav>
+  <div id="bookPages">
+   <section class="leaf" id="labA">
+    <h3>一粒高斯，转个角度会怎样？</h3>
+    <p class="intro">把它想成一小团有颜色的雾。雾有长短、厚度和朝向。镜头把它投到屏幕上，留下中心浓、边缘淡的椭圆。</p>
+    <div class="folio">
+     <div class="plate">
+      <div class="plot" id="projectionPlate"><canvas id="figOne" aria-label="左侧是三维椭球，右侧是屏幕上的椭圆，随观察角度同步变化"></canvas><div class="plotHeads"><span>空间中的椭球</span><span id="kernelLabel">屏幕上的投影</span></div></div>
+      <div class="bend">
+       <div class="compareGroup" aria-label="比较绘制方法"><button data-kernel="round" aria-pressed="false">硬边圆点</button><button data-kernel="gauss" aria-pressed="true">高斯投影</button></div>
+       <output id="aspect" for="angle">长短轴比</output>
+      </div>
+      <label class="inputName" for="angle">观察角度 <output id="angleVal" for="angle">28°</output></label>
+      <input id="angle" class="fader" type="range" min="0" max="90" step="1" value="28">
+      <div class="fromTo"><span>看侧面</span><span>沿长轴看</span></div>
+     </div>
+     <div class="marginNotes">
+      <div class="indexed"><i>1</i><div><h4>拖到最右边</h4><p id="angleClue">长轴逐渐朝向镜头，屏幕上的椭圆会变圆。空间里的雾团并没有变小。</p></div></div>
+      <div class="indexed"><i>2</i><div><h4>看两条虚线</h4><p id="levelClue">从中心向外走到 1σ、2σ 的位置，理想高斯权重分别约为中心的 61% 和 14%。多个柔和的边缘叠在一起，接缝就淡了。</p></div></div>
+      <div class="indexed"><i>3</i><div><h4>回到地球验证</h4><p>按住地球再移动，放大镜会强调高斯的轮廓和中心。靠近地平线，再看看它们的朝向。</p><button class="inkLink" data-jump="earth">去地球上试试 <span>↗</span></button></div></div>
+     </div>
+    </div>
+    <details class="appendix"><summary>从公式找到实际绘制代码</summary>
+     <p>三个空间轴组成矩阵 A，三维协方差为 Σ = AAᵀ。用透视投影在中心处的局部导数 J，把它换到屏幕上，得到 C = JΣJᵀ + εI。最后一项让小于像素的高斯也有最小宽度。上图用中心对准镜头、短轴等长的例子，虚线按理想权重绘制。</p>
+     <p>沿长短轴分别除以对应标准差后，得到局部坐标 xy。理想权重为 exp(−½ |xy|²)。本作实际把很淡的边缘再减去 0.009 并截断，之后乘以单粒的不透明度。</p>
+     <div class="sourceLine"><span>project.glsl</span>从三个轴得到屏幕椭圆</div><pre id="projectionCode"></pre>
+     <div class="sourceLine"><span>inspect.frag</span>算出像素透明度</div><pre id="alphaCode"></pre>
+    </details>
+    <div class="shortRead"><h4>这和从照片训练的 3DGS 有什么关系？</h4>
+     <p>经典 3D Gaussian Splatting 从多视角影像与相机标定得到的稀疏点起步，通过反复比较渲染图和实拍图，优化高斯的位置、形状、透明度、颜色，并调整数量。它还处理不同深度之间的遮挡。</p>
+     <p>《一眼地球》用球面、影像和标志轮廓直接设计高斯，利用上面的投影和透明度混合来画拆解过程。作品没有做多视角训练，透明度也按绘制顺序近似叠加，转到背后时可能看到前后穿透。</p>
+     <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/" target="_blank" rel="noreferrer noopener">阅读 Kerbl 等人的原始研究与演示 ↗</a>
+    </div>
+    <button class="nextLeaf" data-next="1">下一步　跟着高斯走完 12 秒 <span>→</span></button>
+   </section>
+   <section class="leaf" id="labB" hidden>
+    <h3>从一颗地球到一只眼睛</h3>
+    <p class="intro">每一粒都记着两个地址，一个在球面上，一个在「AI眼界」的轮廓里。中间那片旋转的星系，是给它们设计的第三个落点。</p>
+    <div id="stops" aria-label="选一幕观察">
+     <button data-stop="0" aria-pressed="false"><small>0.00 s</small>地球</button>
+     <button data-stop="1" aria-pressed="false"><small>2.47 s</small>高斯拆解</button>
+     <button data-stop="2" aria-pressed="true"><small>5.16 s</small>星系</button>
+     <button data-stop="3" aria-pressed="false"><small>8.30 s</small>标志</button>
+    </div>
+    <div class="folio">
+     <div class="plate" id="seqPlate">
+      <div class="plot" id="seqPlot"><canvas id="figTwo" aria-label="用作品中的部分采样点解释四个形态的空间分布"></canvas></div>
+      <div id="armLine"><span>旋臂数量</span><div class="compareGroup" aria-label="调整旋臂数"><button data-count="2" aria-pressed="false">2</button><button data-count="3" aria-pressed="true">3</button><button data-count="4" aria-pressed="false">4</button></div></div>
+      <span class="sampleKey" id="sampleKey">坐标示意</span><p id="sampleCaption"></p>
+     </div>
+     <div class="marginNotes" id="stageNotes">
+      <div class="fileLabel" id="sceneFile"></div>
+      <h4 id="sceneQuestion"></h4><p id="sceneStory"></p>
+      <p id="sceneTry"></p>
+      <button class="action" id="showFull">在作品里看星系 ↗</button>
+      <p class="micro">按 L 或点顶部「实验室」回来。这里调整的旋臂只影响当前预览。</p>
+     </div>
+    </div>
+    <details class="appendix"><summary>这一步的源码</summary><div class="sourceLine" id="stageLine"></div><pre id="stageCode"></pre></details>
+    <div class="shortRead"><h4>12 秒怎样首尾相接？</h4><p>1.24 秒开始拆解，5.16 秒形成星系，8.30 秒标志成形。10.54 秒以后直接折回地球，避免倒着再穿过星系。时钟用实际经过的秒数推进，换一块刷新率更低的屏幕，循环依然约 12 秒。</p>
+     <p id="myDevice"></p>
+    </div>
+    <button class="nextLeaf" data-next="2">下一步　从素材和代码还原发布版 <span>→</span></button>
+   </section>
+   <section class="leaf" id="labC" hidden>
+    <h3>只用收到的这一个文件</h3>
+    <p class="intro">先还原原作，再试着改一个参数。图片、标志轮廓和源码已经在文件里。离线可以直接重建，想跟着学再请 AI 带你操作。</p>
+    <div class="webTools" id="webTools" hidden><a id="takeOffline" href="./index.html" download="一眼地球·复现实验室.html">下载完整实验室 HTML ↓</a><a href="https://github.com/TrendPioneerAI/one-earth" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <div class="buildProof">
+     <div class="proofTop"><div class="proofText"><span id="checkMark" aria-hidden="true">◇</span><strong id="checked" role="status">正在从 8 份素材和源码重建…</strong></div><span id="byteCount"></span></div>
+     <div class="downloadBar">
+      <button class="action" id="downloadOriginal" disabled>保存原版 HTML <span>↓</span></button>
+      <button class="action alt" id="exportKit" disabled>导出源码 ZIP <span>↓</span></button>
+      <button class="inkLink" id="downloadTrial" disabled>存一份四臂实验版 ↓</button>
+     </div>
+     <details class="hashInfo"><summary>如何知道原版和作者的文件相同？</summary><p>这里把源文件、着色器和素材重新组装为 12 秒原版，去掉教学界面，再和作者记录的 SHA-256 比对。文件相同不代表每台设备的帧率相同。四臂实验版的校验值也会不同。</p><code id="digestText"></code></details>
+     <div id="saveStatus" role="status"></div>
+    </div>
+    <div class="promptHead"><h4>让 GPT‑6.3 Astra 带你做一遍</h4><a href="https://learn.chatgpt.com/docs/long-running-work" target="_blank" rel="noreferrer noopener">官方说明 ↗</a></div>
+    <ol class="howto">
+     <li>把教学 HTML 保存到一个空文件夹。让 Codex 在这个文件夹里工作，或把上方的源码 ZIP 解压到空目录。</li>
+     <li>在支持的 ChatGPT 桌面端打开「设置 → 通用 → 持续模式」，在模型选择器选 GPT‑6.3 Astra，点亮 ∞。持续模式可能消耗更多额度。</li>
+     <li>选一项练习，复制下方提示词。先看构建与验证结果，再试改动。模型也需要读到本地文件，单发文字无法还原原始素材。</li>
+    </ol>
+    <div class="taskLine"><div class="compareGroup" id="tasks" aria-label="选择练习"><button data-task="0" aria-pressed="true">还原原版</button><button data-task="1" aria-pressed="false">改成四臂</button><button data-task="2" aria-pressed="false">从零画一粒</button></div><button class="inkLink" id="copyRecipe">复制提示词</button></div>
+    <textarea id="scriptText" spellcheck="false" aria-label="可复制的复现提示词" readonly></textarea>
+    <div class="micro" id="copyState" role="status"></div>
+    <details class="appendix"><summary>不用 AI，怎样在自己电脑上跑？</summary><p>解压源码，在那个目录打开终端，任选一条已有的命令。Python 3 或 Node.js 只需一个，脚本使用标准库。</p>
+     <pre>python build.py
+node build.cjs</pre>
+     <p>看到 MATCH 后打开 index.html。想看四臂星系，就在上面的命令后加一个空格和 <code>--arms=4</code>，打开 arms-4.html，按 S。想编辑源码，先留一份副本，再用 <code>--custom</code> 构建。</p>
+    </details>
+    <div class="shortRead"><h4>怎么验收？</h4><p>断网重新打开。等一轮，看地球拆开、旋成星系、聚成标志再回到地球。拖动接管，空格继续。P 切换帧率。启用减少动态效果时先点播放。若聊天软件只显示文本，请先把文件下载到电脑，用支持脚本的浏览器打开。</p><p>原始设计与标志来自 Zenth · AI眼界。影像与高程致谢见作品手记。分享自己的改作时，注明来源并确认所用素材的授权范围。</p></div>
+   </section>
+  </div>
+ </div>
+</dialog>

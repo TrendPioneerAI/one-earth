@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "bytes": 9669838,
+  "sha256": "69a5be61f4c27ab85f530853ad7ed56a9f18bc0df39cf98cf78546d2297cf04e",
+  "shaders": [
+    "screen.vert",
+    "space.frag",
+    "earth.frag",
+    "stars.vert",
+    "splat.vert",
+    "splat.frag",
+    "dust.vert",
+    "inspect.frag",
+    "glow.frag",
+    "finish.frag"
+  ],
+  "styles": [
+    "design.css",
+    "reel.css"
+  ],
+  "scripts": [
+    "field.js",
+    "gpu.js",
+    "soft.js",
+    "reel.js",
+    "touch.js"
+  ],
+  "maps": [
+    "eye",
+    "lights",
+    "day",
+    "height",
+    "night",
+    "cloud"
+  ],
+  "art": {
+    "eye": "art/eye.bin",
+    "lights": "art/lamps.bin",
+    "day": "art/day.jpg",
+    "height": "art/height.png",
+    "night": "art/night.jpg",
+    "cloud": "art/cloud.jpg",
+    "icon": "art/icon.png",
+    "poster": "art/cover.webp"
+  }
+}

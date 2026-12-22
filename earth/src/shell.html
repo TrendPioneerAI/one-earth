@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#010308">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Zenth 的交互作品《一眼地球》。在 AI眼界的眼弧之间旋转地球，拆开构成山海的三维高斯，再把它们聚成一枚标志。">
+<title>一眼地球 · Zenth ｜ AI眼界 × 地球 Online</title>
+<link rel="icon" href="data:image/png;base64,__ICON__">
+<style>/*TYPES*/</style>
+</head>
+<body data-mode="earth">
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.4 5.2v5.1h5.2M3.7 9.3a8.58 8.58 0 1 1 .7 7.2"/><circle cx="12" cy="12" r="1.65" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M3.7 9V3.7H9m6 0h5.3V9m0 6v5.3H15m-6 0H3.7V15"/></symbol>
+  <symbol id="i-less" viewBox="0 0 24 24"><path d="M9 3.7V9H3.7m16.6 0H15V3.7m0 16.6V15h5.3M3.7 15H9v5.3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.2 5.7v12.6m7.6-12.6v12.6" stroke-width="2.35"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.8 4.6 19 12 6.8 19.4Z" fill="currentColor" stroke-width=".5"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.6"/><circle cx="12" cy="7.65" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.5" ry="9.2" transform="rotate(26 12 12)"/><path d="M4 8.1c5 1.9 10.6 4.4 16 7.8"/></symbol>
+  <symbol id="i-grains" viewBox="0 0 24 24"><g transform="rotate(-32 12 12)" fill="currentColor" stroke="none"><ellipse cx="12" cy="12" rx="3.15" ry="2"/><ellipse cx="4.1" cy="12" rx="2.1" ry="1.5"/><ellipse cx="19.9" cy="12" rx="2.1" ry="1.5"/><ellipse cx="7" cy="6.25" rx="1.95" ry="1.42"/><ellipse cx="15.3" cy="5" rx="2.7" ry="1.6"/><ellipse cx="8.6" cy="19" rx="2.55" ry="1.6"/><ellipse cx="17.25" cy="17.75" rx="1.85" ry="1.4"/></g></symbol>
+  <symbol id="i-spiral" viewBox="0 0 24 24"><path d="M12.5 12.4c-2.8.8-2.8-2.6.5-4.1 4.2-2.1 8.8-1.5 8.6 2-.2 4.7-6.8 9.9-14 10.1M11.5 11.6c2.8-.8 2.8 2.6-.5 4.1-4.2 2.1-8.8 1.5-8.6-2C2.6 9 9.2 3.8 16.4 3.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M2.3 11.15Q12-.9 21.7 11.15M2.3 12.85Q12 24.9 21.7 12.85M9 11V7L15.85 12 9 17V13.3" stroke-width="1.8"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 10.8a4.3 4.3 0 1 1 6.4-.3M9.8 14.6V7.9c0-1.9 2.7-1.8 2.7 0v4.7m0-1.8 4.85 1.54c1.3.43 1.77 1.23 1.66 2.6L18 20c-.18 1-.68 1.4-1.66 1.4h-5.2c-.76 0-1.45-.31-2.01-1.02l-3.28-4.14c-1.18-1.56.56-2.83 1.79-1.85l2.16 1.67z"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M4 10a9 4 0 1 1 2.35 5.87L3.4 14.1M3.5 18v-4h4"/><path d="M12 4v16" stroke-dasharray="2.2 3" opacity=".6"/></symbol>
+</defs></svg>
+<main id="stage">
+ <img id="poster" alt="" src="__POSTER__">
+ <canvas id="view" tabindex="0" aria-label="一眼地球。拖动旋转，滚轮或双指缩放。按住地球查看高斯点。键盘按空格暂停或继续循环。数字 1、2、3 切换形态，S 进入星系，方向键旋转。"></canvas>
+ <div id="message" role="status"><span></span>正在准备三维高斯点</div>
+ <noscript><style>#message{display:none}</style>请开启浏览器脚本以转动地球。</noscript>
+</main>
+<header>
+ <div class="brand"><span class="logo"><img src="data:image/png;base64,__ICON__" alt=""></span><b>AI眼界</b><span class="cross">×</span><span class="online">地球 Online</span></div>
+ <div class="tools">
+  <button id="about" aria-label="作品手记" title="作品手记与实时帧率" aria-haspopup="dialog"><svg><use href="#i-about"/></svg><span>作品手记</span></button>
+  <i></i>
+  <button id="play" title="暂停循环（空格）" aria-label="暂停循环"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13.5" class="reelBase"/><circle cx="16" cy="16" r="13.5" pathLength="100" transform="rotate(-90 16 16)" id="progress"/><use x="6" y="6" width="20" height="20" href="#i-pause"/></svg><span id="playText">暂停循环</span></button>
+  <button id="reset" title="回到初始视角（R）" aria-label="回到初始视角"><svg><use href="#i-reset"/></svg></button>
+  <button id="screen" title="全屏（F）" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+ </div>
+</header>
+<div class="identity">
+ <h1>一眼地球</h1>
+ <div><b>ZENTH</b><i></i><span>3D 高斯泼溅</span></div>
+</div>
+<div id="imprint" aria-hidden="true">
+ <b>AI眼界</b>
+ <span>ZENTH　 /　 航空摄影员 · AI 应用开发者</span>
+</div>
+<div class="dock" role="group" aria-label="互动形态">
+ <button id="earth" data-select="earth" aria-pressed="true" title="转动地球（1）"><svg><use href="#i-earth"/></svg>地球</button>
+ <button id="grains" data-select="grains" aria-pressed="false" title="拆开三维高斯（2）"><svg><use href="#i-grains"/></svg>高斯拆解</button>
+ <button id="spiral" data-select="spiral" aria-pressed="false" title="转动星系（S）"><svg><use href="#i-spiral"/></svg>星系</button>
+ <button id="logo" data-select="logo" aria-pressed="false" title="高斯点重组成 AI眼界标志（3）"><svg><use href="#i-logo"/></svg>聚成标志</button>
+</div>
+<section id="depth" hidden>
+ <div id="spacetext">每一粒都是中心浓、边缘淡的半透明椭球。</div>
+ <div class="control"><span>地球</span><div id="track"><input id="amount" type="range" min="0" max="100" value="20" step="0.25" aria-label="从地球拆开高斯点，再逐渐重组成标志"></div><span>标志</span></div>
+</section>
+<div class="hint" id="hint">
+ <button id="probe" aria-label="按住查看高斯点" title="按住按钮或画面，移动查看局部（按住 G）"><svg><use href="#i-hand"/></svg><span>按住看高斯点</span></button>
+ <span id="quantity" title="本机参与拆解和重组的高斯点数"><svg aria-hidden="true"><use href="#i-grains"/></svg><span id="pool"></span></span>
+ <span id="manual">拖动旋转　滚轮缩放</span>
+</div>
+<div class="optics" id="optics" aria-hidden="true">高斯椭球　·　中心浓，边缘淡</div>
+<div id="monitor" hidden aria-live="off">— FPS</div>
+<dialog id="notes" aria-labelledby="notesTitle">
+ <button id="close" aria-label="关闭手记" autofocus><svg><use href="#i-close"/></svg></button>
+ <div class="inside">
+  <div class="maker"><span class="logo"><img src="data:image/png;base64,__ICON__" alt=""></span> AI眼界 <i></i> ZENTH</div>
+  <h2 id="notesTitle">一眼地球</h2>
+  <p class="lead">把地球放进「AI眼界」的眼睛里。</p>
+  <p>我是 Zenth，一名航空摄影员，也做 AI 应用。这一次，镜头拉得足够远，让整颗地球成了瞳孔。两道眼弧和向右的开口三角，都来自我的公众号标志。</p>
+  <h3>山海是怎样拼起来的？</h3>
+  <p>想象一粒有颜色的半透明椭球，中心浓，边缘淡。换个角度看，它投下的椭圆也跟着变化。许多这样的椭圆前后叠在一起，就有了眼前这颗地球。这种画法叫三维高斯泼溅（3DGS）。</p>
+  <p>地球散成高斯点，旋成星系，再聚成「AI眼界」。每 12 秒一轮。拖动、缩放或点选下方形态就能接管。点右上角播放键，便从这里继续。</p>
+  <p>按住地球移动放大镜，观察每一粒高斯的轮廓。选「高斯拆解」或「星系」，滑动下方拉杆，再从侧面看看点群的厚度。</p>
+  <div class="live"><div><b id="rate">—</b><small id="units"> FPS</small></div><span id="profile">实时绘制</span><button id="pin" aria-pressed="false">显示帧率</button></div>
+  <p class="fine" id="stats">帧率取自本页实际绘制的帧间隔，受设备、刷新率和浏览器调度影响。</p>
+  <details><summary>创作方法与影像来源</summary>
+  <p id="sampling"></p>
+  <p>基于「地球 Online」原有的历史影像、高程和「AI眼界」原标，程序化构建高斯场。地表用分级采样，拆解和放大时选取代表性的点，放大间距和形状。昼夜、云、距离和色彩经过艺术处理。未使用多角度实拍照片训练场景。</p>
+  <p lang="en">NASA Earth Observatory · Blue Marble Next Generation, October 2004, and Terra MODIS clouds by Reto Stöckli. Black Marble 2016, Suomi NPP VIIRS. Elevation by Jesse Allen, GEBCO and the British Oceanographic Data Centre.</p>
+  </details>
+  <details><summary>手势与键盘</summary><p>轻点地球拉近，再点返回。拖动旋转，滚轮或双指缩放，双击回正。按住地球或 G 查看高斯点。数字 1、2、3 分别切换地球、高斯拆解与标志，S 进入星系。方向键旋转，加减键缩放，空格暂停或继续循环，R 复位，F 全屏，H 隐藏或恢复界面，P 显示或隐藏帧率。系统开启减少动态效果时，点播放键开始循环。</p></details>
+ </div>
+</dialog>
+<script id="assets" type="application/json">__MAPS__</script>
+<script>
+const shaders=__SHADERS__;
+ /*APP*/
+</script>
+</body>
+</html>
